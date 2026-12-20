@@ -1,0 +1,662 @@
+
+/* attribution de constante qui seront nottament utile pour les modes dark et light */
+:root {
+  --background-color: rgba(0, 0, 0, 0.649);
+  --background-color2: rgb(5, 5, 5);
+  --background-image: url("images/fond_grace.jpg");
+  --background-image-timeline: url("images/fond_site.jpg");
+  --background-adn: url("images/adn1.jpg");
+  --background-adn-virus: url("images/adn2.jpg");
+  --image-burger: url("images/burger_sombre.png");
+
+  --title_h1_shadow-color: 5px 5px 5px rgb(173, 3, 3);
+  --title_h2_shadow-color: 5px 5px 5px rgb(226, 226, 226);
+  --text-decoration-color: rgb(137, 7, 7);
+
+  --box-shadow: 10px 10px 15px black;
+
+  --color: white;
+  --color2: black;
+  --color3: rgb(249, 8, 8);
+  --border: 4px solid white;
+  --border2: 4px solid rgb(0, 0, 0);
+  --visibility: hidden;
+}
+
+/* apparence qui sera activer ou désactiver en fonction de l'état du bouton */
+body.dark-mode {
+  --background-color: rgba(255, 255, 255, 0.649);
+  --background-color2: rgb(255, 255, 255);
+  --background-image: url("images/image.png");
+  --background-image-timeline: url("images/image.png");
+  --background-adn: url("images/virus_sombre.webp");
+  --background-adn-virus: url("images/virus_adn_sombre.webp");
+  --image-burger: url("images/burger_clair.webp");
+
+  --title_h1_shadow-color: 5px 5px 5px rgb(173, 3, 3);
+  --title_h2_shadow-color: 5px 5px 5px rgb(0, 0, 0);
+  --text-decoration-color: rgb(137, 7, 7);
+
+  --box-shadow: 10px 10px 15px rgb(255, 255, 255);
+
+  --color: rgb(0, 0, 0);
+  --color2: rgb(255, 255, 255);
+  --color3: rgb(249, 8, 8);
+  --border: 4px solid rgb(0, 0, 0);
+  --border2: 4px solid rgb(255, 255, 255);
+  --visibility: hidden;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* PRESENTATION */
+
+.index {
+  background-color: var(--background-color);
+  background-image: var(--background-image);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+h1 {
+  font-size: 3.5em;
+  font-family: "Courier New";
+  text-align: center;
+  font-variant: small-caps;
+  text-shadow: var(--title_h1_shadow-color);
+  color: var(--color2);
+}
+
+h2 {
+  font-size: 2.5em;
+  font-family: "Special Elite", system-ui;
+  text-align: center;
+  text-decoration: underline;
+  text-decoration-color: var(--text-decoration-color);
+  text-shadow: var(--title_h2_shadow-color);
+  color: var(--color2);
+}
+
+h3 {
+  font-size: 1.5em;
+  font-family: "Special Elite", system-ui;
+  text-align: center;
+  color: var(--color2);
+  text-shadow: var(--title_h2_shadow-color);
+}
+
+.p_index {
+  font-size: 1.7em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  padding: 10px;
+  margin: 60px;
+  box-shadow: var(--box-shadow);
+
+  font-family: "Special Elite", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+.wiki {
+  width: 8%;
+  height: 8%;
+  margin: 30px;
+}
+
+.fandom {
+  width: 16%;
+  height: 8%;
+  margin: 30px;
+}
+
+.hyperlink {
+  color: var(--color3);
+  text-decoration: solid;
+}
+
+/* apparence du bouton dark mode */
+
+.bouton,
+.bouton-dark {
+  background-color: var(--color2);
+  color: var(--color);
+  border: 2px solid #a30000;
+  border-radius: 10px;
+
+  padding: 15px 30px;
+  font-size: 1.2em;
+  font-family: "Special Elite", system-ui;
+
+  cursor: pointer;
+  text-align: center;
+
+  box-shadow: 0 0 10px rgba(163, 0, 0, 0.5);
+  transition: all 0.3s ease;
+}
+
+.bouton a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.bouton:hover,
+.bouton-dark:hover {
+  background-color: #a30000;
+  border-color: #ff0000;
+
+  transform: translateY(-5px);
+  box-shadow: 0 0 20px rgba(255, 0, 0, 0.7);
+}
+
+.container {
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+}
+
+.container2 {
+  flex-direction: row;
+  display: flex;
+}
+
+
+/* apparence du burger menu et de son bouton */
+
+.burger_bouton {
+  background-image: var(--image-burger);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+
+  width: 150px;
+  height: 150px;
+
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+.burger {
+  visibility: hidden;
+  opacity: 0;
+
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+
+  color: var(--color);
+  background-color: var(--background-color);
+
+  padding: 20px;
+  border-radius: 10px;
+
+  transform: translateX(-100%);
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease,
+    visibility 0.5s;
+}
+
+.burger.bar {
+  transform: translateX(0);
+  visibility: visible;
+  opacity: 1;
+}
+
+
+/* TIME LINE */
+
+.timeline {
+  background-color: rgb(140, 1, 1);
+  background-image: var(--background-image-timeline);
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Les trois periodes */
+
+.commencement {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  background-image: var(--background-adn);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  gap: 24px;
+  padding: 15px;
+  border: var(--border);
+  border-radius: 15px;
+  box-shadow: var(--box-shadow);
+  margin-bottom: 30px;
+}
+
+.nouvel_ere {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  background-image: url("images/virus.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  gap: 40px;
+  padding: 15px;
+  border: var(--border);
+  border-radius: 15px;
+  box-shadow: var(--box-shadow);
+  margin-bottom: 30px;
+}
+
+.epoque_moderne {
+  flex-direction: row;
+  display: flex;
+  align-items: center;
+  background-image: var(--background-adn-virus);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  gap: 24px;
+  padding: 15px;
+  border: var(--border);
+  border-radius: 15px;
+  box-shadow: var(--box-shadow);
+  margin-bottom: 30px;
+}
+
+
+/* apparence pour chaque div de jeux */
+
+.RE0 {
+  background-image: url(images/RE0.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-72) / 4);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.RE0 p {
+  opacity: 0;
+  transition: 0.3s;
+
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.RE0:hover p {
+  opacity: 1;
+}
+.RE0:hover {
+  border: 0px;
+}
+
+.RE1 {
+  background-image: url(images/RE1.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-72) / 4);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.RE1 p {
+  opacity: 0;
+  transition: 0.3s;
+
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.RE1:hover p {
+  opacity: 1;
+}
+.RE1:hover {
+  border: 0px;
+}
+.RE2 {
+  background-image: url(images/RE2.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-72) / 4);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.RE2 p {
+  opacity: 0;
+  transition: 0.3s;
+
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.RE2:hover p {
+  opacity: 1;
+}
+.RE2:hover {
+  border: 0px;
+}
+
+.RE3 {
+  background-image: url(images/RE3.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-72) / 4);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.RE3 p {
+  opacity: 0;
+  transition: 0.3s;
+
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.RE3:hover p {
+  opacity: 1;
+}
+.RE3:hover {
+  border: 0px;
+}
+.RE2_ET_3 {
+  flex-direction: column;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.REV {
+  background-image: url(images/RE_veronica.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-72) / 4);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.REV p {
+  opacity: 0;
+  transition: 0.3s;
+
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.REV:hover p {
+  opacity: 1;
+}
+.REV:hover {
+  border: 0px;
+}
+
+.RE4 {
+  background-image: url(images/RE4.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-80) / 3);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.RE4 p {
+  opacity: 0;
+  transition: 0.3s;
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.RE4:hover p {
+  opacity: 1;
+}
+.RE4:hover {
+  border: 0px;
+}
+
+.RE5 {
+  background-image: url(images/RE5.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-80) / 3);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.RE5 p {
+  opacity: 0;
+  transition: 0.3s;
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.RE5:hover p {
+  opacity: 1;
+}
+.RE5:hover {
+  border: 0px;
+}
+
+.RE6 {
+  background-image: url(images/RE6.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-80) / 3);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.RE6 p {
+  opacity: 0;
+  transition: 0.3s;
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.RE6:hover p {
+  opacity: 1;
+}
+.RE6:hover {
+  border: 0px;
+}
+.RE7 {
+  background-image: url(images/RE7.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-72) / 4);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.RE7 p {
+  opacity: 0;
+  transition: 0.3s;
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.RE7:hover p {
+  opacity: 1;
+}
+.RE7:hover {
+  border: 0px;
+}
+.RE8 {
+  background-image: url(images/RE8.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-72) / 4);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.RE8 p {
+  opacity: 0;
+  transition: 0.3s;
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.RE8:hover p {
+  opacity: 1;
+}
+.RE8:hover {
+  border: 0px;
+}
+.RE9 {
+  background-image: url(images/RE9.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  border: var(--border);
+  width: calc((100%-72) / 4);
+  transition: 0.3s;
+}
+
+.RE9 p {
+  opacity: 0;
+  transition: 0.3s;
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.RE9:hover p {
+  opacity: 1;
+}
+.RE9:hover {
+  border: 0px;
+}
+
+.REDLC {
+  background-image: url(images/REDLC.jpg);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center;
+  border-radius: 15px;
+  width: calc((100%-72) / 4);
+  border: var(--border);
+  transition: 0.3s;
+}
+
+.REDLC p {
+  opacity: 0;
+  transition: 0.3s;
+  font-size: 1em;
+  color: var(--color);
+  background-color: var(--background-color);
+  border: var(--border);
+  border-radius: 15px;
+  text-align: center;
+  box-shadow: var(--box-shadow);
+  padding: 10px;
+}
+
+.REDLC:hover p {
+  opacity: 1;
+}
+.REDLC:hover {
+  border: 0px;
+}
